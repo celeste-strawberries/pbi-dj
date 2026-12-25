@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | UK Road Safety</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;min-height:100vh;font:15px "Segoe UI",system-ui,sans-serif;background:#f0ebf4;color:#27183d}
+nav{width:250px;flex:none;background:#27183d;color:#fff;padding:20px 12px}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px;margin-top:8px;border-radius:6px;background:#3d2a56}
+nav a.on{background:#ff6a4d;color:#27183d;font-weight:600}
+main{flex:1;min-width:0;padding:24px;border-left:4px solid #1fbf75}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}h1{margin:0}h2{font-size:15px;margin:0 0 10px}
+.kpis,.charts{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.charts{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.box{background:#fff;border:1px solid #ddd5e5;border-radius:8px;padding:16px;min-width:0}.kpis strong{display:block;font-size:30px}
+.demo{background:#ffe2a8;padding:10px;border-radius:6px}
+@media(max-width:760px){body{display:block}nav{width:auto}main{padding:14px}.charts{grid-template-columns:1fr}}
+</style></head><body>
+<nav><b>UK ROAD SAFETY</b>
+{% for key, name in modules %}<a href="/{{ key }}/{% if year %}?year={{ year }}{% endif %}" {% if key == current %}class="on"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<main>
+<header><h1>{{ title }}</h1>
+<form><label>Année <select name="year" onchange="this.form.submit()"><option value="">Toutes</option>
+{% for y in years %}<option {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label></form></header>
+{% if demo %}<p class="demo">Mode démo : ces chiffres sont fictifs. Connectez SQL Server pour voir vos données.</p>{% endif %}
+<div class="kpis">{% for name, value in kpis %}<div class="box">{{ name }}<strong>{{ value }}</strong></div>{% endfor %}</div>
+<div class="charts">{% for c in charts %}<section class="box"><h2>{{ c.title }}</h2><canvas id="c{{ forloop.counter0 }}"></canvas></section>{% endfor %}</div>
+</main>
+{{ charts|json_script:"data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+JSON.parse(document.getElementById("data").textContent).forEach((c,i)=>new Chart(document.getElementById("c"+i),{
+ type:c.type,data:{labels:c.labels,datasets:[{data:c.values,backgroundColor:"#ff6a4d",borderColor:"#ff6a4d"}]},
+ options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}}));
+</script></body></html>
