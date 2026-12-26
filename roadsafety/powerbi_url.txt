@@ -1,0 +1,1 @@
+https://app.powerbi.com/reportEmbed?reportId=842e8941-5faf-440a-b304-e70e1812fd4d&autoAuth=true&filterPaneEnabled=false&navContentPaneEnabled=false
