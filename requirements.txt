@@ -1,3 +1,0 @@
-Django>=5.0,<6
-# Pour SQL Server :
-mssql-django>=1.5

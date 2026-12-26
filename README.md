@@ -1,15 +1,15 @@
 # UK Road Safety (Django)
 
 ## Essayer avec des données fictives
-    pip install "Django>=5.0,<6"
-    python demo.py
-    python manage.py runserver
+    uv sync
+    uv run demo.py
+    uv run manage.py runserver
 Ouvrir http://127.0.0.1:8000
 
 ## Brancher votre entrepôt SQL Server (PowerShell)
-    pip install -r requirements.txt
+    uv sync
     $env:DB_ENGINE="mssql"; $env:DB_HOST="localhost"
-    python manage.py runserver
+    uv run manage.py runserver
 Authentification Windows par défaut ; sinon définir DB_USER et DB_PASSWORD.
 ODBC Driver 17 for SQL Server est requis.
 
